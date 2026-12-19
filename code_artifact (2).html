@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦉 循理小助教｜三年級數學練習屋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9eb;
+      --bg-mint: #eefbf6;
+      --card: #ffffff;
+      --primary: #ff8533;
+      --primary-dark: #e06312;
+      --mint: #2ea880;
+      --mint-dark: #217d5f;
+      --mint-light: #e5f8f1;
+      --sky: #3b9ae1;
+      --sky-light: #eaf5ff;
+      --butter: #ffe799;
+      --butter-light: #fff6d6;
+      --warn-bg: #fff3e0;
+      --warn-border: #ffb74d;
+      --warn-text: #a85600;
+      --danger: #e5484d;
+      --danger-bg: #fff0f0;
+      --text: #332c26;
+      --muted: #6e655d;
+      --border: #f2e2c8;
+      --shadow: 0 10px 26px rgba(84, 62, 34, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, var(--bg-cream) 0%, #fffdf7 50%, var(--bg-mint) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= Buttons ================= */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-weight: 700;
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: translateY(2px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 22px;
+      font-size: 1.02rem;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.96rem;
+      border-radius: 16px;
+      box-shadow: 0 3px 0 var(--mint-dark);
+      white-space: nowrap;
+    }
+
+    .btn-mint:hover:not(:disabled) {
+      background: #26926e;
+    }
+
+    .btn-sky {
+      background: var(--sky-light);
+      color: #1c5f99;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      border: 2px solid #b8dcff;
+    }
+
+    .btn-sky:hover {
+      background: #d8ecff;
+    }
+
+    .btn-soft {
+      background: #f5efe4;
+      color: #5a4e42;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      border: 2px solid #e6d7be;
+    }
+
+    .btn-soft:hover {
+      background: #ece1ce;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: #b42318;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      border: 2px solid #fecdca;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fee4e2;
+    }
+
+    .btn-mini {
+      background: #f2e8d7;
+      color: var(--text);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn-mini:hover {
+      background: #e6d7be;
+    }
+
+    /* ================= Login Screen ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px 26px;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-owl {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffbe55 0%, #ff8533 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 6px 0 var(--primary-dark);
+    }
+
+    .login-brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--text);
+    }
+
+    .login-brand p {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+      color: #4b3f33;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2.5px solid #e4d4ba;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      background: #fffefa;
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .login-hint-box {
+      background: var(--butter-light);
+      border: 2px dashed #f0c26e;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: #6b4e16;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .login-error {
+      background: var(--danger-bg);
+      border: 2px solid #fecdca;
+      color: #b42318;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .login-quick-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .quick-pill {
+      background: #fcfaf4;
+      border: 1.5px solid #e2d1b5;
+      color: #5c4e3e;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .quick-pill:hover {
+      background: var(--butter-light);
+      border-color: var(--primary);
+    }
+
+    /* ================= Header ================= */
+    header {
+      background: var(--card);
+      border-bottom: 4px solid var(--butter);
+      padding: 12px 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .owl-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffbe55 0%, #ff8533 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mint-light);
+      border: 2px solid #9fdcc4;
+      color: #1c6b50;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .user-chip.teacher-chip {
+      background: #fff0e0;
+      border-color: #ffc799;
+      color: var(--primary-dark);
+    }
+
+    /* ================= Main Tabs ================= */
+    .mode-tabs-bar {
+      max-width: 1160px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      background: #fff;
+      color: var(--muted);
+      border: 2.5px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 20px;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(84, 62, 34, 0.05);
+    }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+
+    .mode-tab.active-mint {
+      background: var(--mint);
+      color: #fff;
+      border-color: var(--mint-dark);
+      box-shadow: 0 4px 0 var(--mint-dark);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 16px auto;
+      padding: 0 16px 40px;
+    }
+
+    /* ================= Teacher Drawer ================= */
+    .teacher-drawer {
+      max-width: 1160px;
+      margin: 12px auto 0;
+      background: #fffdf8;
+      border: 2px dashed #dfc8a2;
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: none;
+    }
+
+    .teacher-drawer.open {
+      display: block;
+    }
+
+    .drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .api-box {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 2px solid #e4d3b8;
+      border-radius: 14px;
+      padding: 5px 10px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .api-box input[type="password"],
+    .api-box input[type="text"] {
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      width: 220px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-chip {
+      background: #fff;
+      border: 1.5px solid #d9c5a3;
+      color: #4f4336;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .demo-chip:hover {
+      background: var(--butter-light);
+      border-color: var(--primary);
+    }
+
+    .demo-chip.warn-chip {
+      border-color: #f3b562;
+      background: #fff8ee;
+      color: #8f4900;
+    }
+
+    /* ================= Practice Mode ================= */
+    .stage-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badges-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .badge-stage {
+      background: #fff0e0;
+      color: var(--primary-dark);
+      border: 2px solid #ffc799;
+    }
+
+    .badge-diag {
+      background: var(--sky-light);
+      color: #1c66a6;
+      border: 2px solid #bce0ff;
+    }
+
+    .badge-diag.guessing {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 2px solid var(--warn-border);
+    }
+
+    .adaptive-tip {
+      font-size: 0.86rem;
+      color: #26785d;
+      background: var(--mint-light);
+      border: 1.5px solid #9fdcc4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step {
+      background: #fcfaf4;
+      border: 2px solid #efe4d2;
+      border-radius: 18px;
+      padding: 10px 12px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .step.active {
+      background: var(--butter-light);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(255, 133, 51, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .step.done {
+      background: var(--mint-light);
+      border-color: #79cfa8;
+    }
+
+    .step-icon {
+      font-size: 1.25rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .report-panel {
+      background: var(--card);
+      border: 3px solid #bce0ff;
+      border-radius: 24px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .report-panel.open {
+      display: block;
+    }
+
+    .report-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .report-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #195285;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .report-box {
+      background: #fcfaf4;
+      border: 2px solid #efe4d2;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .report-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .report-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #453d36;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .question-box {
+      background: linear-gradient(135deg, #fff6d9 0%, #ffebc2 100%);
+      padding: 18px 22px;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .question-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-label {
+      background: #ff9f43;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .q-diff {
+      background: #fff;
+      color: #5c4934;
+      border: 1.5px solid #e4c38c;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    select.q-select {
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 2px solid #e5c48e;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.65;
+      margin: 0 0 12px;
+      color: #2b2117;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .visual-toggle-btn {
+      background: #fff;
+      color: #d95b16;
+      border: 2px solid #ffbe85;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .visual-toggle-btn:hover {
+      background: #fff4e6;
+    }
+
+    .adaptive-btn {
+      background: #e5f8f1;
+      color: #1f7a5c;
+      border: 2px solid #8bd4b8;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+    }
+
+    .adaptive-btn:hover {
+      background: #d1f2e6;
+    }
+
+    .visual-board {
+      margin-top: 12px;
+      background: #fffdf8;
+      border: 2px dashed #f0b97a;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: none;
+    }
+
+    .visual-board.open {
+      display: block;
+    }
+
+    .visual-hint {
+      font-size: 0.9rem;
+      color: #735128;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .items-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      padding: 6px 0;
+    }
+
+    .item-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: #fff5e8;
+      border: 1.5px solid #f5d2a6;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .item-token.grouped {
+      background: #d8f5e5;
+      border-color: #49b67e;
+      transform: scale(0.95);
+    }
+
+    .chat-box {
+      padding: 20px;
+      height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #fffefa;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 90%;
+    }
+
+    .msg-row.agent {
+      align-self: flex-start;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .msg-row.agent .msg-avatar {
+      background: #d9eeff;
+      border: 2px solid #9fd0ff;
+    }
+
+    .msg-row.user .msg-avatar {
+      background: #ffe3c8;
+      border: 2px solid #ffba7a;
+    }
+
+    .msg-bubble {
+      padding: 13px 17px;
+      border-radius: 22px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-row.agent .msg-bubble {
+      background: var(--sky-light);
+      border: 2px solid #c5e3ff;
+      border-bottom-left-radius: 6px;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: #fff0e0;
+      border: 2px solid #ffd0a6;
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .starter-bar {
+      padding: 10px 18px;
+      background: #faf6ed;
+      border-top: 2px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .starter-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #6b5b49;
+    }
+
+    .starter-btn {
+      background: #fff;
+      border: 2px solid #dfd0b8;
+      color: #3d342b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .starter-btn:hover {
+      background: var(--butter-light);
+      border-color: var(--primary);
+    }
+
+    .input-area {
+      padding: 14px 18px;
+      background: var(--card);
+      border-top: 2px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    textarea#userInput {
+      flex: 1;
+      resize: none;
+      border: 2.5px solid #e4d4ba;
+      border-radius: 18px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      min-height: 54px;
+      max-height: 130px;
+      outline: none;
+    }
+
+    textarea#userInput:focus {
+      border-color: var(--primary);
+    }
+
+    .sidebar {
+      padding: 18px 20px;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .mat-card {
+      background: #fffdf8;
+      border: 2px solid #efe3cf;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .mat-card.highlighted {
+      background: var(--mint-light);
+      border-color: var(--mint);
+      box-shadow: 0 6px 16px rgba(46, 168, 128, 0.16);
+      transform: scale(1.01);
+    }
+
+    .mat-tag {
+      display: inline-block;
+      background: var(--butter);
+      color: #523b00;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+
+    .mat-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mat-text {
+      font-size: 0.92rem;
+      color: #463f39;
+      line-height: 1.55;
+    }
+
+    /* ================= 15-Minute Quiz Mode ================= */
+    .quiz-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .quiz-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (max-width: 700px) {
+      .quiz-rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rule-box {
+      background: #fcfaf4;
+      border: 2px solid #efe4d2;
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .rule-box .rule-icon {
+      font-size: 1.7rem;
+      margin-bottom: 4px;
+    }
+
+    .rule-box strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .rule-box span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint-light);
+      border: 2.5px solid #8bd4b8;
+      color: #16654a;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .quiz-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .nav-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #fcfaf4;
+      border: 2px solid #e6d7be;
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pill.answered {
+      background: var(--mint-light);
+      border-color: var(--mint);
+      color: #1a6d51;
+    }
+
+    .nav-pill.current {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    .quiz-q-box {
+      background: #fffdf8;
+      border: 2.5px solid #efe3cf;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-q-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+      line-height: 1.65;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      background: #fff;
+      border: 2.5px solid #e6d8c3;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt-btn:hover {
+      background: var(--butter-light);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt-btn.selected {
+      background: #fff0e0;
+      border-color: var(--primary);
+      color: #a14200;
+      box-shadow: 0 4px 12px rgba(255, 133, 51, 0.16);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f5efe4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .quiz-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-hero {
+      text-align: center;
+      background: linear-gradient(135deg, #fff6d9 0%, #e5f8f1 100%);
+      border: 3px solid #f0d7a8;
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin-bottom: 22px;
+    }
+
+    .score-number {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .review-item {
+      border: 2px solid #efe3cf;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fffdf8;
+    }
+
+    .review-item.correct {
+      border-color: #8bd4b8;
+      background: #f4fcf8;
+    }
+
+    .review-item.wrong {
+      border-color: #fecdca;
+      background: #fff8f8;
+    }
+
+    .history-list {
+      margin-top: 20px;
+      border-top: 2px dashed var(--border);
+      padding-top: 16px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #fcfaf4;
+      border: 1.5px solid #efe4d2;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* ================= Teacher Dashboard ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--mint-dark);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .teacher-toolbar {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 2px solid #e4d4ba;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .table-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.student-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    table.student-table th {
+      background: #fff6e0;
+      color: #5c4934;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table.student-table td {
+      padding: 14px 16px;
+      border-bottom: 1.5px solid #f4ead9;
+      font-size: 0.94rem;
+      vertical-align: middle;
+    }
+
+    table.student-table tr:hover td {
+      background: #fffdf8;
+    }
+
+    .score-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .score-high {
+      background: var(--mint-light);
+      color: #16654a;
+      border: 1.5px solid #8bd4b8;
+    }
+
+    .score-mid {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid var(--warn-border);
+    }
+
+    .score-low {
+      background: var(--danger-bg);
+      color: #b42318;
+      border: 1.5px solid #fecdca;
+    }
+
+    .score-none {
+      background: #f3f0ea;
+      color: #7d746b;
+      border: 1.5px solid #dfd8cd;
+    }
+
+    /* ================= Custom Modal ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 30, 20, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #332c26;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= 1. 登入畫面 ================= -->
+  <section id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-owl" aria-hidden="true">🦉</div>
+        <h1>循理小助教｜三年級數學練習屋</h1>
+        <p>除法與餘數・互動引導練習 ✕ 15 分鐘小測驗</p>
+      </div>
+
+      <div class="login-hint-box">
+        <strong>📌 登入說明：</strong><br />
+        • <strong>學生登入</strong>：請填寫「姓名、學校」與班級代碼 <strong>1409</strong>（也支援於姓名欄直接輸入 <code>姓名 + 學校 + 1409</code>）<br />
+        • <strong>教師登入</strong>：班級代碼輸入 <strong>T1409</strong> 即可查看全班成績與學習表現
+      </div>
+
+      <div id="loginError" class="login-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginName">👤 姓名（或快速輸入：姓名 + 學校 + 1409）</label>
+          <input
+            type="text"
+            id="loginName"
+            class="form-input"
+            placeholder="例如：王小明（老師登入可免填）"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginSchool">🏫 學校名稱</label>
+          <input
+            type="text"
+            id="loginSchool"
+            class="form-input"
+            placeholder="例如：大安國小（老師登入可免填）"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginCode">🔑 班級代碼</label>
+          <input
+            type="text"
+            id="loginCode"
+            class="form-input"
+            placeholder="學生請輸入 1409；老師請輸入 T1409"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">
+          🚀 進入三年級數學練習屋
+        </button>
+      </form>
+
+      <div class="login-quick-row">
+        <button type="button" class="quick-pill" id="quickStudentBtn">🎒 示範學生登入 (1409)</button>
+        <button type="button" class="quick-pill" id="quickTeacherBtn">👩‍🏫 示範教師登入 (T1409)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 主應用程式外殼 ================= -->
+  <div id="appShell" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="owl-avatar" aria-hidden="true">🦉</div>
+          <div class="brand-title">
+            <h1>循理小助教｜三年級數學練習屋</h1>
+            <p id="headerSubtitle">除法與餘數・先說說看你怎麼想，我們一起慢慢算！</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="userBadge" class="user-chip">🎒 學生</span>
+          <button type="button" class="btn-sky hidden" id="reportToggleBtn">📊 學習小報告</button>
+          <button type="button" class="btn-soft hidden" id="teacherSettingsBtn">⚙️ 老師／展示設定</button>
+          <button type="button" class="btn-danger-soft" id="logoutBtn">🚪 登出／切換帳號</button>
+        </div>
+      </div>
+
+      <!-- 老師／展示設定抽屜 -->
+      <div class="teacher-drawer" id="teacherDrawer">
+        <div class="drawer-row">
+          <div class="api-box">
+            <span>🔑</span>
+            <input
+              type="password"
+              id="apiKeyInput"
+              placeholder="貼上 Gemini API Key（未填則用內建引擎）"
+              autocomplete="off"
+            />
+            <button type="button" class="btn-mini" id="toggleKeyBtn">顯示</button>
+            <button type="button" class="btn-mini" id="clearKeyBtn">清除金鑰</button>
+          </div>
+          <span id="engineStatus" style="font-size:0.86rem;font-weight:700;color:#2b7a62;">
+            目前模式：內建智慧引導引擎（免 API Key 可直接測試）
+          </span>
+        </div>
+
+        <div class="drawer-row">
+          <div class="demo-chips">
+            <span style="font-size:0.85rem;font-weight:700;color:#6e655d;">⚡ Demo 速填測試：</span>
+            <button type="button" class="demo-chip" data-demo="a0">學生A(算錯)初答：29÷4，答 7 袋</button>
+            <button type="button" class="demo-chip" data-demo="b0">學生B(觀念錯)初答：6袋剩5顆再加1袋，答 7 袋</button>
+            <button type="button" class="demo-chip" data-demo="r0">學生C(推理錯)初答：推論反過來，答 7 袋</button>
+            <button type="button" class="demo-chip" data-demo="b1_stuck">二答仍卡住：我還是不知道剩下的怎麼分</button>
+            <button type="button" class="demo-chip warn-chip" data-demo="s3_guess">Stage 3 測試：我不知道，我猜而已</button>
+            <button type="button" class="demo-chip" data-demo="s3_solve">Stage 3 掌握：4×7=28，剩1顆，裝滿7袋</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 學生分頁列 -->
+    <nav id="studentTabsBar" class="mode-tabs-bar hidden" aria-label="學生功能分頁">
+      <button type="button" class="mode-tab active" id="tabPracticeBtn">🦉 循理互動練習</button>
+      <button type="button" class="mode-tab" id="tabQuizBtn">⏱️ 15 分鐘小測驗</button>
+    </nav>
+
+    <!-- 教師分頁列 -->
+    <nav id="teacherTabsBar" class="mode-tabs-bar hidden" aria-label="教師功能分頁">
+      <button type="button" class="mode-tab active-mint" id="tabDashboardBtn">📊 教師管理儀表板（班級 1409）</button>
+      <button type="button" class="mode-tab" id="tabPreviewPracticeBtn">🦉 預覽學生練習與展示設定</button>
+    </nav>
+
+    <!-- ================= 2A. 互動練習視圖 ================= -->
+    <main id="practiceView" class="container hidden">
+      <section class="stage-card" aria-label="學習闖關進度">
+        <div class="stage-header">
+          <div class="badges-group">
+            <span class="badge badge-stage" id="stageBadge">目前進度：Stage 0（先說怎麼想）</span>
+            <span class="badge badge-diag" id="diagBadge">錯因診斷：等待你分享想法</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="adaptive-tip" id="adaptiveTip">適性建議：先完成目前題目診斷</span>
+            <button type="button" class="btn-mint" id="resetBtn" style="padding:7px 14px;font-size:0.86rem;">🔄 重新練習</button>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <div class="step active" data-stage="0">
+            <span class="step-icon">💭</span>
+            <div class="step-title">Stage 0 先說怎麼想</div>
+            <div class="step-sub">先寫出你的算式或想法</div>
+          </div>
+          <div class="step" data-stage="1">
+            <span class="step-icon">🔍</span>
+            <div class="step-title">Stage 1 小線索時間</div>
+            <div class="step-sub">依你的想法給專屬小提示</div>
+          </div>
+          <div class="step" data-stage="2">
+            <span class="step-icon">✏️</span>
+            <div class="step-title">Stage 2 再試一次</div>
+            <div class="step-sub">用線索重新算算看</div>
+          </div>
+          <div class="step" data-stage="3">
+            <span class="step-icon">📖</span>
+            <div class="step-title">Stage 3 課本小幫手</div>
+            <div class="step-sub">一起看課本重點找答案</div>
+          </div>
+          <div class="step" data-stage="4">
+            <span class="step-icon">🌟</span>
+            <div class="step-title">Stage 4 挑戰新題目</div>
+            <div class="step-sub">換一題試試看學會了沒</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 學習成效小報告 -->
+      <section class="report-panel" id="reportPanel" aria-label="學習成效報告">
+        <div class="report-head">
+          <h2>📊 學習成效小報告（即時同步給老師）</h2>
+          <button type="button" class="btn-mini" id="refreshSummaryBtn">✨ 更新學習小結</button>
+        </div>
+        <div class="report-grid">
+          <div class="report-box">
+            <h3>✅ 已掌握的概念</h3>
+            <ul id="masteredList"></ul>
+          </div>
+          <div class="report-box">
+            <h3>🔎 常見錯誤紀錄</h3>
+            <ul id="errorsList"></ul>
+          </div>
+          <div class="report-box">
+            <h3>🌱 需要加強的部分</h3>
+            <ul id="improveList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <section class="card">
+          <div class="question-box">
+            <div class="question-top-row">
+              <div class="q-badges">
+                <span class="q-label">📝 今天的練習題</span>
+                <span class="q-diff" id="questionDiffBadge">基礎情境・裝滿單位</span>
+              </div>
+              <select id="questionSelect" class="q-select" aria-label="選擇練習題目">
+                <option value="apple29">【基礎】分蘋果裝袋（29 顆蘋果・最多裝滿幾袋）</option>
+                <option value="cookie46">【基礎】餅乾裝盒（46 塊餅乾・最多裝滿幾盒）</option>
+                <option value="ball38">【基礎】躲避球裝袋（38 顆球・最多裝滿幾袋）</option>
+                <option value="stickers67">【進階】色紙折紙鶴（67 張色紙・最多折幾隻）</option>
+                <option value="atLeast29">【進階對比】露營帳篷（29 人・至少需要幾頂？）</option>
+              </select>
+            </div>
+
+            <p class="question-text" id="questionText"></p>
+
+            <div class="q-actions">
+              <button type="button" class="visual-toggle-btn" id="visualToggleBtn">
+                🍎 畫圖幫幫忙（點一點分分看）
+              </button>
+              <button type="button" class="adaptive-btn" id="adaptiveNextBtn">
+                🎯 適性推薦下一題
+              </button>
+            </div>
+
+            <div class="visual-board" id="visualBoard">
+              <div class="visual-hint" id="visualHint"></div>
+              <div class="items-grid" id="itemsGrid"></div>
+            </div>
+          </div>
+
+          <div class="chat-box" id="chatBox"></div>
+
+          <div class="starter-bar">
+            <span class="starter-label">💡 想法起步：</span>
+            <button type="button" class="starter-btn" data-starter="我想用除法算算看，">我想用除法算算看...</button>
+            <button type="button" class="starter-btn" data-starter="我先用乘法想，">我先用乘法想...</button>
+            <button type="button" class="starter-btn" data-starter="我有點卡住了，請給我一個小提示！">我有點卡住了，請給我小提示</button>
+          </div>
+
+          <form class="input-area" id="chatForm">
+            <textarea
+              id="userInput"
+              placeholder="在這裡寫下你打算怎麼算、為什麼這樣想..."
+              required
+            ></textarea>
+            <button type="submit" class="btn-primary" id="sendBtn">送出想法 🚀</button>
+          </form>
+        </section>
+
+        <aside class="card sidebar">
+          <h2>📘 課本重點小幫手</h2>
+          <p class="sidebar-desc">當我們需要課本幫忙時，相關的重點卡片會亮起來喔！</p>
+
+          <div class="mat-card" id="mat-M3-01">
+            <span class="mat-tag">【M3-01】</span>
+            <div class="mat-title">等分與包含除的意義</div>
+            <div class="mat-text">
+              除法可以用來解決「平分成幾份，每份有幾個」或「每幾個裝一份，可以裝成幾份」的問題。列算式時，要看清楚<strong>總數是多少</strong>、<strong>每一份有幾個</strong>。
+            </div>
+          </div>
+
+          <div class="mat-card" id="mat-M3-02">
+            <span class="mat-tag">【M3-02】</span>
+            <div class="mat-title">有餘數的除法與餘數的意義</div>
+            <div class="mat-text">
+              分東西時，如果分到最後不夠再分出完整的一份，剩下的數量就叫做<strong>餘數</strong>。餘數一定比除數小（不夠再裝滿一袋），而且它代表的是<strong>實際剩下的物品數量</strong>。
+            </div>
+          </div>
+
+          <div class="mat-card" id="mat-M3-03">
+            <span class="mat-tag">【M3-03】</span>
+            <div class="mat-title">「裝滿幾袋」與「至少需要幾個袋子」</div>
+            <div class="mat-text">
+              題目問「<strong>可以裝滿幾袋</strong>」時，只算<strong>完整裝滿</strong>的袋數，剩下的不夠裝滿一袋，不能算進「裝滿的袋數」裡。若問「全部裝完至少要幾個袋子」，剩下的才需要多拿一個袋子來裝。
+            </div>
+          </div>
+
+          <div class="mat-card" id="mat-M3-04">
+            <span class="mat-tag">【M3-04】</span>
+            <div class="mat-title">算式與計算檢核小撇步</div>
+            <div class="mat-text">
+              算完之後，可以用「<strong>除數 × 商 ＋ 餘數 ＝ 被除數</strong>」檢查有沒有算錯，並回頭看題目問的是「哪一個數字代表的意義」（是袋數，還是剩下的個數？）。
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ================= 2B. 15 分鐘小測驗視圖 ================= -->
+    <main id="quizView" class="container hidden">
+      <!-- 測驗開始畫面 -->
+      <section id="quizStartScreen" class="quiz-card">
+        <div style="text-align:center;">
+          <div style="font-size:2.6rem;margin-bottom:6px;">⏱️</div>
+          <h2 style="margin:0 0 6px;font-size:1.45rem;">三年級數學｜15 分鐘小測驗</h2>
+          <p style="margin:0;color:var(--muted);">單元：除法與餘數（班級 1409 線上評量）</p>
+        </div>
+
+        <div class="quiz-rules-grid">
+          <div class="rule-box">
+            <div class="rule-icon">📝</div>
+            <strong>共 8 題精選題</strong>
+            <span>涵蓋商與餘數、裝滿、至少需要與驗算</span>
+          </div>
+          <div class="rule-box">
+            <div class="rule-icon">⏳</div>
+            <strong>限時 15 分鐘</strong>
+            <span>時間到將自動交卷，測驗中不提供 AI 提示</span>
+          </div>
+          <div class="rule-box">
+            <div class="rule-icon">📊</div>
+            <strong>自動批改與同步</strong>
+            <span>交卷後立刻顯示解析，成績自動傳送給老師</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button type="button" class="btn-primary" id="startQuizBtn" style="padding:14px 32px;font-size:1.08rem;">
+            🚀 開始 15 分鐘小測驗
+          </button>
+        </div>
+
+        <div id="studentQuizHistoryBox" class="history-list hidden">
+          <h3 style="margin:0 0 10px;font-size:1rem;">📜 我的歷史測驗紀錄</h3>
+          <div id="studentQuizHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- 測驗作答畫面 -->
+      <section id="quizActiveScreen" class="quiz-card hidden">
+        <div class="quiz-topbar">
+          <div>
+            <strong style="font-size:1.1rem;">⏱️ 15 分鐘小測驗進行中</strong>
+            <div id="quizProgressText" style="font-size:0.88rem;color:var(--muted);">已完成 0 / 8 題</div>
+          </div>
+          <div id="quizTimerPill" class="timer-pill">⏳ 15:00</div>
+        </div>
+
+        <div id="quizNavPills" class="quiz-nav-pills"></div>
+
+        <div class="quiz-q-box">
+          <div class="quiz-q-meta">
+            <span class="q-label" id="quizQNumBadge">第 1 題</span>
+            <span class="q-diff" id="quizQTopicBadge">除法與餘數</span>
+          </div>
+          <p class="quiz-q-title" id="quizQText"></p>
+          <div id="quizOptionsGrid" class="quiz-options"></div>
+        </div>
+
+        <div class="quiz-footer-nav">
+          <button type="button" class="btn-soft" id="quizPrevBtn">⬅️ 上一題</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-sky" id="quizNextBtn">下一題 ➡️</button>
+            <button type="button" class="btn-primary" id="quizSubmitBtn">✅ 交卷並查看成績</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 測驗結果畫面 -->
+      <section id="quizResultScreen" class="quiz-card hidden">
+        <div class="score-hero">
+          <div style="font-size:2.4rem;" id="resultEmoji">🎉</div>
+          <div style="font-weight:700;color:var(--muted);" id="resultMetaText">測驗完成！成績已同步給老師</div>
+          <div class="score-number" id="resultScoreText">100 分</div>
+          <div style="font-size:0.98rem;font-weight:700;color:#463f39;" id="resultDetailLine">
+            答對 8 / 8 題・用時 03:20
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="retakeQuizBtn">🔄 再挑戰一次測驗</button>
+            <button type="button" class="btn-mint" id="backToPracticeFromQuizBtn">🦉 回到互動練習</button>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:1.1rem;">📖 逐題解析與課本重點</h3>
+        <div id="quizReviewList"></div>
+      </section>
+    </main>
+
+    <!-- ================= 2C. 教師管理儀表板視圖 ================= -->
+    <main id="teacherDashboardView" class="container hidden">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">👥 班級學生人數（1409）</div>
+          <div class="kpi-value" id="kpiStudentCount">0</div>
+          <div class="kpi-sub" id="kpiSyncStatus">雲端即時同步中</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🏆 15 分鐘測驗平均分</div>
+          <div class="kpi-value" id="kpiAvgScore">--</div>
+          <div class="kpi-sub">滿分 100 分</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">📝 測驗完成總人次</div>
+          <div class="kpi-value" id="kpiQuizCount">0</div>
+          <div class="kpi-sub">即時累積提交數</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🔎 班級常見待加強</div>
+          <div class="kpi-value" id="kpiTopWeakness" style="font-size:1.12rem;padding-top:6px;">尚無資料</div>
+          <div class="kpi-sub">依互動診斷與測驗統計</div>
+        </div>
+      </section>
+
+      <section class="teacher-toolbar">
+        <div class="toolbar-left">
+          <input
+            type="text"
+            id="teacherSearchInput"
+            class="search-input"
+            placeholder="🔍 搜尋學生姓名或學校..."
+          />
+          <select id="teacherSortSelect" class="q-select" aria-label="排序方式">
+            <option value="recent">排序：最新動態</option>
+            <option value="score_desc">排序：測驗分數高到低</option>
+            <option value="score_asc">排序：測驗分數低到高</option>
+          </select>
+        </div>
+        <button type="button" class="btn-mint" id="exportCsvBtn">📥 匯出成績 CSV</button>
+      </section>
+
+      <section class="table-card">
+        <div class="table-responsive">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>學生姓名</th>
+                <th>學校</th>
+                <th>最新測驗分數</th>
+                <th>測驗次數</th>
+                <th>作答用時</th>
+                <th>互動練習完成</th>
+                <th>常見錯因紀錄</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="teacherStudentTableBody">
+              <tr>
+                <td colspan="8" style="text-align:center;color:var(--muted);padding:32px;">
+                  目前尚無學生登入或測驗紀錄，請讓學生使用代碼 <strong>1409</strong> 登入練習。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= 3. 自訂彈窗（確認交卷 / 學生詳情） ================= -->
+  <div id="customModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">視窗標題</h3>
+        <button type="button" class="btn-mini" id="modalCloseBtn">✕ 關閉</button>
+      </div>
+      <div id="modalBody"></div>
+      <div id="modalFooter" style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;"></div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <!-- ================= 4. 主程式與 Firebase 整合 ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. Firebase 初始化（嚴格遵守路徑、Auth 與錯誤處理規範）
+    // =========================================================
+    const appId = typeof __app_id !== "undefined" ? __app_id : "shunli-g3-math-1409";
+    let db = null;
+    let auth = null;
+    let firebaseUser = null;
+    let firebaseReady = false;
+
+    // 記憶體快取（同時作為 Firebase 即時快照的顯示來源與離線降級方案）
+    let allStudentsMap = new Map(); // studentKey -> studentDoc
+    let allQuizAttempts = [];       // array of quiz_attempt docs
+    let unsubStudents = null;
+    let unsubAttempts = null;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          throw new Error("未偵測到雲端設定，切換為本機即時模式");
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          firebaseUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          firebaseUser = cred.user;
+        }
+
+        firebaseReady = true;
+        subscribeToClassData();
+      } catch (err) {
+        console.warn("Firebase 初始化降級：", err.message);
+        firebaseReady = false;
+        const syncEl = document.getElementById("kpiSyncStatus");
+        if (syncEl) syncEl.textContent = "本機展示模式（同分頁即時同步）";
+      }
+    }
+
+    function subscribeToClassData() {
+      if (!firebaseReady || !firebaseUser || !db) return;
+
+      const studentsCol = collection(db, "artifacts", appId, "public", "data", "students");
+      const attemptsCol = collection(db, "artifacts", appId, "public", "data", "quiz_attempts");
+
+      if (unsubStudents) unsubStudents();
+      if (unsubAttempts) unsubAttempts();
+
+      unsubStudents = onSnapshot(
+        studentsCol,
+        (snapshot) => {
+          allStudentsMap.clear();
+          snapshot.forEach((docSnap) => {
+            allStudentsMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+          });
+          if (currentUser?.role === "teacher") {
+            renderTeacherDashboard();
+          }
+        },
+        (err) => {
+          console.error("讀取學生資料失敗：", err);
+        }
+      );
+
+      unsubAttempts = onSnapshot(
+        attemptsCol,
+        (snapshot) => {
+          allQuizAttempts = [];
+          snapshot.forEach((docSnap) => {
+            allQuizAttempts.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          allQuizAttempts.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+          if (currentUser?.role === "teacher") {
+            renderTeacherDashboard();
+          } else if (currentUser?.role === "student") {
+            renderStudentQuizHistory();
+          }
+        },
+        (err) => {
+          console.error("讀取測驗紀錄失敗：", err);
+        }
+      );
+    }
+
+    function makeStudentKey(school, name) {
+      const clean = `${school}_${name}`
+        .trim()
+        .replace(/[\/.#$\[\]\s]+/g, "_");
+      return `1409_${clean || "student"}`;
+    }
+
+    async function syncStudentProfileToCloud(extraFields = {}) {
+      if (!currentUser || currentUser.role !== "student") return;
+      const key = currentUser.studentKey;
+      const existing = allStudentsMap.get(key) || {};
+
+      const payload = {
+        name: currentUser.name,
+        school: currentUser.school,
+        classCode: "1409",
+        completedPracticeCount: state.stats.completedQuestions.length,
+        mastered: state.stats.mastered,
+        errors: state.stats.errors,
+        weaknesses: state.stats.weaknesses,
+        latestQuizScore: existing.latestQuizScore ?? null,
+        bestQuizScore: existing.bestQuizScore ?? null,
+        quizCount: existing.quizCount ?? 0,
+        latestQuizDuration: existing.latestQuizDuration ?? null,
+        lastActiveAt: Date.now(),
+        ...extraFields
+      };
+
+      allStudentsMap.set(key, { id: key, ...payload });
+
+      if (firebaseReady && firebaseUser && db) {
+        try {
+          const ref = doc(db, "artifacts", appId, "public", "data", "students", key);
+          await setDoc(ref, payload, { merge: true });
+        } catch (err) {
+          console.error("同步學生資料失敗：", err);
+        }
+      }
+    }
+
+    async function saveQuizAttemptToCloud(attempt) {
+      allQuizAttempts.unshift(attempt);
+
+      if (firebaseReady && firebaseUser && db) {
+        try {
+          const colRef = collection(db, "artifacts", appId, "public", "data", "quiz_attempts");
+          await addDoc(colRef, attempt);
+        } catch (err) {
+          console.error("儲存測驗紀錄失敗：", err);
+        }
+      }
+
+      const existing = allStudentsMap.get(attempt.studentKey) || {};
+      const prevBest = typeof existing.bestQuizScore === "number" ? existing.bestQuizScore : -1;
+      await syncStudentProfileToCloud({
+        latestQuizScore: attempt.score,
+        bestQuizScore: Math.max(prevBest, attempt.score),
+        quizCount: (existing.quizCount || 0) + 1,
+        latestQuizDuration: attempt.durationSeconds
+      });
+    }
+
+    // =========================================================
+    // 2. 課程教材、練習題庫與 15 分鐘測驗題庫
+    // =========================================================
+    const COURSE_MATERIALS = `
+【M3-01】等分與包含除的意義：除法可以用來解決「平分成幾份，每份有幾個」或「每幾個裝一份，可以裝成幾份」的問題。列算式時，要看清楚總數是多少、每一份有幾個。
+【M3-02】有餘數的除法與餘數的意義：分東西時，如果分到最後不夠再分出完整的一份，剩下的數量就叫做餘數。餘數一定比除數小（不夠再裝滿一袋），而且它代表的是實際剩下的物品數量。
+【M3-03】「裝滿幾袋」與「至少需要幾個袋子」的差別：題目問「可以裝滿幾袋」時，只算完整裝滿的袋數，剩下的不夠裝滿一袋，不能算進「裝滿的袋數」裡。若題目問「全部裝完至少要幾個袋子」，剩下的才需要多拿一個袋子來裝。
+【M3-04】算式與計算檢核小撇步：算完之後，可以用「除數 × 商 ＋ 餘數 ＝ 被除數」檢查有沒有算錯，並回頭看題目問的是「哪一個數字代表的意義」（是袋數，還是剩下的個數？）。
+`.trim();
+
+    const QUESTIONS = {
+      apple29: {
+        title: "桌上有 29 顆蘋果，每 4 顆裝成一袋，最多可以裝滿幾袋？",
+        difficulty: "基礎情境・裝滿單位",
+        goalType: "MAX_FULL",
+        total: 29,
+        perGroup: 4,
+        emoji: "🍎",
+        unitItem: "顆蘋果",
+        unitContainer: "袋",
+        quotient: 7,
+        remainder: 1,
+        targetAnswerNum: 7,
+        productCheck: 28,
+        smallStepPrompt:
+          "沒關係，用猜的代表我們剛好找到可以一起練習的地方！我們把題目變小一步：\n先算算看，如果每袋裝 4 顆，裝滿 7 袋總共會用掉幾顆蘋果呢？（4 × 7 ＝ ？）",
+        transferQuestion:
+          "太棒了，我們來挑戰一題同觀念的新題目！🌟\n「現在有 34 顆橘子，每 5 顆裝成一袋，最多可以裝滿幾袋？」\n一樣先告訴我，你打算怎麼算、第一步會怎麼想？"
+      },
+      cookie46: {
+        title: "餅乾工廠做了 46 塊餅乾，每 6 塊裝成一盒，最多可以裝滿幾盒？",
+        difficulty: "基礎情境・裝滿單位",
+        goalType: "MAX_FULL",
+        total: 46,
+        perGroup: 6,
+        emoji: "🍪",
+        unitItem: "塊餅乾",
+        unitContainer: "盒",
+        quotient: 7,
+        remainder: 4,
+        targetAnswerNum: 7,
+        productCheck: 42,
+        smallStepPrompt:
+          "沒關係，不知道或用猜的都很正常，我們一起慢慢拆解！\n先算這一個小步驟就好：如果每盒裝 6 塊，裝滿 7 盒總共需要幾塊餅乾呢？（6 × 7 ＝ ？）",
+        transferQuestion:
+          "好厲害，完全搞懂囉！我們來挑戰下一題新題目！🌟\n「老師有 23 張貼紙，每 3 張貼在一張酷卡上，最多可以貼滿幾張酷卡？」\n請先告訴我，你會怎麼分、怎麼算？"
+      },
+      ball38: {
+        title: "體育課有 38 顆躲避球，每 5 顆裝進一個球袋，最多可以裝滿幾袋？",
+        difficulty: "基礎情境・裝滿單位",
+        goalType: "MAX_FULL",
+        total: 38,
+        perGroup: 5,
+        emoji: "🏐",
+        unitItem: "顆球",
+        unitContainer: "袋",
+        quotient: 7,
+        remainder: 3,
+        targetAnswerNum: 7,
+        productCheck: 35,
+        smallStepPrompt:
+          "沒關係，我們不急著猜最後答案，先把問題變小一步！\n你先算算看：如果每袋裝 5 顆，裝滿 7 袋總共會有幾顆球呢？（5 × 7 ＝ ？）",
+        transferQuestion:
+          "太棒了！換一題同觀念的新題目試試看！🌟\n「書架上有 19 本故事書，每 4 本放一層，最多可以放滿幾層？」\n請先說說看你打算怎麼算！"
+      },
+      stickers67: {
+        title: "美勞課有 67 張色紙，每 8 張折成一隻紙鶴，最多可以折完幾隻完整的紙鶴？",
+        difficulty: "進階情境・較大商數",
+        goalType: "MAX_FULL",
+        total: 67,
+        perGroup: 8,
+        emoji: "📄",
+        unitItem: "張色紙",
+        unitContainer: "隻",
+        quotient: 8,
+        remainder: 3,
+        targetAnswerNum: 8,
+        productCheck: 64,
+        smallStepPrompt:
+          "沒關係，我們一步一步慢慢算！\n先算算看：每 8 張折一隻，折滿 8 隻紙鶴會用掉幾張色紙呢？（8 × 8 ＝ ？）",
+        transferQuestion:
+          "很厲害！再挑戰一題類似的進階題：\n「有 53 顆星星貼紙，每 7 顆貼一張海報，最多可以貼滿幾張海報？」\n先告訴我你的算式想法喔！"
+      },
+      atLeast29: {
+        title: "露營有 29 位小朋友，每 4 人住一頂帳篷，如果要讓「全部的人」都有帳篷住，至少需要幾頂帳篷？",
+        difficulty: "進階對比・至少需要",
+        goalType: "AT_LEAST",
+        total: 29,
+        perGroup: 4,
+        emoji: "⛺",
+        unitItem: "位小朋友",
+        unitContainer: "頂",
+        quotient: 7,
+        remainder: 1,
+        targetAnswerNum: 8,
+        productCheck: 28,
+        smallStepPrompt:
+          "沒關係，這題問的是「全部的人都要住到」，我們先算第一步：\n每 4 人一頂，7 頂帳篷可以住幾個人？還剩下幾個人沒有帳篷呢？",
+        transferQuestion:
+          "太棒了！你分清楚「裝滿」跟「全部都要安排到」的差別了！🌟\n換一題試試看：「有 22 瓶果汁，每 6 瓶裝一箱，如果要把全部果汁搬完，至少需要幾個箱子？」\n先說說看你怎麼想？"
+      }
+    };
+
+    // 15 分鐘小測驗（8 題，每題 12.5 分，滿分 100 分）
+    const QUIZ_QUESTIONS = [
+      {
+        id: "Q1",
+        topic: "基本有餘數除法",
+        material: "M3-01",
+        text: "計算 35 ÷ 4 的結果，下列哪一個答案是正確的？",
+        options: ["商是 7，餘數是 7", "商是 8，餘數是 3", "商是 8，餘數是 2", "商是 9，餘數是 1"],
+        answerIndex: 1,
+        explanation: "因為 4 × 8 ＝ 32，35 － 32 ＝ 3，且餘數 3 小於除數 4，所以 35 ÷ 4 ＝ 8 餘 3。【M3-01】【M3-02】"
+      },
+      {
+        id: "Q2",
+        topic: "餘數與除數的關係",
+        material: "M3-02",
+        text: "在計算「某數 ÷ 6」時，算出來的「餘數」不可能是下面哪一個數字？",
+        options: ["1", "3", "5", "6"],
+        answerIndex: 3,
+        explanation: "依據【M3-02】，餘數一定要比除數小！除數是 6，如果剩下 6 個就能再分出一份，所以餘數只能是 0～5，不可能是 6。"
+      },
+      {
+        id: "Q3",
+        topic: "最多裝滿幾盒",
+        material: "M3-03",
+        text: "果園採收了 43 顆草莓，每 5 顆裝成一盒，最多可以「裝滿」幾盒？",
+        options: ["7 盒", "8 盒", "9 盒", "10 盒"],
+        answerIndex: 1,
+        explanation: "43 ÷ 5 ＝ 8 餘 3。題目問「最多可以裝滿幾盒」，剩下的 3 顆不夠裝滿一盒，所以答案是 8 盒。【M3-03】"
+      },
+      {
+        id: "Q4",
+        topic: "至少需要幾輛車",
+        material: "M3-03",
+        text: "三年級有 31 位同學要去校外教學，每輛休旅車最多坐 6 人，如果「全部同學」都要搭車，至少需要幾輛車？",
+        options: ["5 輛", "6 輛", "7 輛", "4 輛"],
+        answerIndex: 1,
+        explanation: "31 ÷ 6 ＝ 5 餘 1。5 輛車坐了 30 人，剩下的 1 位同學也需要多派 1 輛車，所以 5 ＋ 1 ＝ 6 輛。【M3-03】"
+      },
+      {
+        id: "Q5",
+        topic: "除法驗算公式",
+        material: "M3-04",
+        text: "小華算了一題除法：「(  ) ÷ 7 ＝ 6 餘 4」，請問括號裡的被除數是多少？",
+        options: ["42", "44", "46", "48"],
+        answerIndex: 2,
+        explanation: "利用【M3-04】驗算撇步：除數 × 商 ＋ 餘數 ＝ 被除數，所以 7 × 6 ＋ 4 ＝ 42 ＋ 4 ＝ 46。"
+      },
+      {
+        id: "Q6",
+        topic: "商與餘數的意義",
+        material: "M3-02",
+        text: "小美有 50 元，每枝鉛筆賣 7 元，她最多可以買幾枝鉛筆？還剩下幾元？",
+        options: ["買 6 枝，剩 8 元", "買 7 枝，剩 1 元", "買 7 枝，剩 2 元", "買 8 枝，剩 0 元"],
+        answerIndex: 1,
+        explanation: "50 ÷ 7 ＝ 7 餘 1（7 × 7 ＝ 49，50 － 49 ＝ 1）。商 7 代表最多買 7 枝，餘數 1 代表剩下 1 元。【M3-02】"
+      },
+      {
+        id: "Q7",
+        topic: "進階裝滿應用題",
+        material: "M3-03",
+        text: "老師有 59 張獎勵貼紙，每 8 張可以貼滿一頁集點卡，這些貼紙最多可以「貼滿」幾頁？",
+        options: ["6 頁", "7 頁", "8 頁", "9 頁"],
+        answerIndex: 1,
+        explanation: "59 ÷ 8 ＝ 7 餘 3（8 × 7 ＝ 56）。剩下的 3 張不夠貼滿一頁，所以最多貼滿 7 頁。【M3-03】"
+      },
+      {
+        id: "Q8",
+        topic: "進階至少需要對比題",
+        material: "M3-03",
+        text: "牧場有 45 瓶鮮奶，每 7 瓶裝成一箱，如果要把「全部鮮奶」都裝箱運走，至少需要幾個箱子？",
+        options: ["6 個", "7 個", "8 個", "5 個"],
+        answerIndex: 1,
+        explanation: "45 ÷ 7 ＝ 6 餘 3。6 個箱子裝了 42 瓶，剩下的 3 瓶還需要 1 個箱子，所以 6 ＋ 1 ＝ 7 個箱子。【M3-03】"
+      }
+    ];
+
+    const DEMO_INPUTS = {
+      a0: "我想算 29 顆裡面有幾個 4 顆，所以我用除法算 29 ÷ 4，答案是 7 袋。",
+      b0: "我想說 4 × 6 = 24，先裝 6 袋，剩下 29 - 24 = 5 顆；剩下的 5 顆還可以再裝一袋，所以總共是 7 袋。",
+      r0: "我用 29 ÷ 4 算出 7 袋，但我想把有餘數的推論反過來寫成「因為有餘數，所以裝滿的袋數就是 7 袋」，先答 7 袋。",
+      b1_stuck: "我還是不太確定剩下的 5 顆要怎麼分，也不確定裝滿幾袋怎麼算。",
+      s3_guess: "我不知道，我猜而已",
+      s3_solve: "4 × 7 = 28，29 - 28 = 1，所以裝滿 7 袋，還剩下 1 顆！"
+    };
+
+    const STAGE_LABELS = {
+      0: "目前進度：Stage 0（先說怎麼想）",
+      1: "目前進度：Stage 1（小線索時間）",
+      2: "目前進度：Stage 2（再試一次）",
+      3: "目前進度：Stage 3（課本小幫手）",
+      4: "目前進度：Stage 4（挑戰新題目）"
+    };
+
+    const DIAG_LABELS = {
+      NONE: "錯因診斷：等待你分享想法",
+      EXECUTION_SLIP: "錯因診斷：計算／核對失誤",
+      CONCEPT_MISCONCEPTION: "錯因診斷：概念理解錯誤",
+      REASONING_ERROR: "錯因診斷：推理邏輯錯誤",
+      STAGE3_GUESSING: "錯因診斷：仍在確認觀念（猜測／需更小步引導）",
+      CORRECT: "錯因診斷：推理清楚・觀念已掌握！"
+    };
+
+    const ERROR_SHORT_MAP = {
+      EXECUTION_SLIP: "計算／核對失誤",
+      CONCEPT_MISCONCEPTION: "概念理解錯誤",
+      REASONING_ERROR: "推理邏輯錯誤",
+      STAGE3_GUESSING: "猜測／需小步引導"
+    };
+
+    // =========================================================
+    // 3. 應用程式狀態
+    // =========================================================
+    const SESSION_USER_KEY = "shunli_session_user_v1";
+    let currentUser = null; // { role: 'student'|'teacher', name, school, classCode, studentKey }
+    let memoryApiKey = "";
+
+    function createDefaultPracticeState(qKey = "apple29") {
+      return {
+        qKey,
+        stage: 0,
+        diag: "NONE",
+        history: [],
+        usedPromptIds: [],
+        stats: {
+          mastered: ["能辨識題目中的總數與每份數量"],
+          errors: {},
+          weaknesses: ["有餘數情境下的商與餘數判讀"],
+          completedQuestions: [],
+          customSummary: ""
+        }
+      };
+    }
+
+    let state = createDefaultPracticeState("apple29");
+
+    // 15 分鐘測驗狀態
+    const QUIZ_TOTAL_SECONDS = 15 * 60;
+    let quizState = {
+      active: false,
+      currentIndex: 0,
+      answers: new Array(QUIZ_QUESTIONS.length).fill(null),
+      remainingSeconds: QUIZ_TOTAL_SECONDS,
+      timerId: null,
+      startedAt: null
+    };
+
+    // =========================================================
+    // 4. DOM 參照與通用工具（Toast、Modal）
+    // =========================================================
+    const loginScreen = document.getElementById("loginScreen");
+    const appShell = document.getElementById("appShell");
+    const loginForm = document.getElementById("loginForm");
+    const loginNameInput = document.getElementById("loginName");
+    const loginSchoolInput = document.getElementById("loginSchool");
+    const loginCodeInput = document.getElementById("loginCode");
+    const loginError = document.getElementById("loginError");
+
+    const userBadge = document.getElementById("userBadge");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+    const reportToggleBtn = document.getElementById("reportToggleBtn");
+    const teacherSettingsBtn = document.getElementById("teacherSettingsBtn");
+    const teacherDrawer = document.getElementById("teacherDrawer");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const studentTabsBar = document.getElementById("studentTabsBar");
+    const teacherTabsBar = document.getElementById("teacherTabsBar");
+    const tabPracticeBtn = document.getElementById("tabPracticeBtn");
+    const tabQuizBtn = document.getElementById("tabQuizBtn");
+    const tabDashboardBtn = document.getElementById("tabDashboardBtn");
+    const tabPreviewPracticeBtn = document.getElementById("tabPreviewPracticeBtn");
+
+    const practiceView = document.getElementById("practiceView");
+    const quizView = document.getElementById("quizView");
+    const teacherDashboardView = document.getElementById("teacherDashboardView");
+
+    const customModal = document.getElementById("customModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalFooter = document.getElementById("modalFooter");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const toastBar = document.getElementById("toastBar");
+
+    function showToast(msg) {
+      toastBar.textContent = msg;
+      toastBar.classList.add("show");
+      setTimeout(() => toastBar.classList.remove("show"), 2600);
+    }
+
+    function openModal(title, bodyHtml, footerButtons = []) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = bodyHtml;
+      modalFooter.innerHTML = "";
+      footerButtons.forEach((btn) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = btn.className || "btn-soft";
+        el.textContent = btn.text;
+        el.addEventListener("click", () => {
+          if (btn.onClick) btn.onClick();
+        });
+        modalFooter.appendChild(el);
+      });
+      customModal.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      customModal.classList.add("hidden");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    customModal.addEventListener("click", (e) => {
+      if (e.target === customModal) closeModal();
+    });
+
+    function formatDuration(sec) {
+      if (typeof sec !== "number" || Number.isNaN(sec)) return "--";
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "--";
+      const d = new Date(ts);
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    // =========================================================
+    // 5. 登入與角色切換系統
+    // =========================================================
+    function showLoginError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
+    function hideLoginError() {
+      loginError.classList.add("hidden");
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideLoginError();
+
+      let name = loginNameInput.value.trim();
+      let school = loginSchoolInput.value.trim();
+      let code = loginCodeInput.value.trim().toUpperCase();
+
+      // 支援於姓名欄快速輸入「姓名 + 學校 + 1409」
+      if (name.includes("+") && (!school || !code)) {
+        const parts = name.split("+").map((p) => p.trim()).filter(Boolean);
+        if (parts.length >= 3) {
+          name = parts[0];
+          school = parts[1];
+          code = parts[2].toUpperCase();
+        }
+      }
+
+      if (!code) {
+        showLoginError("⚠️ 請輸入班級代碼（學生請輸入 1409，老師請輸入 T1409）。");
+        return;
+      }
+
+      if (code === "T1409") {
+        const teacherUser = {
+          role: "teacher",
+          name: name || "1409 班導師",
+          school: school || "三年級數學團隊",
+          classCode: "T1409",
+          studentKey: null
+        };
+        enterApp(teacherUser);
+        return;
+      }
+
+      if (code === "1409") {
+        if (!name || !school) {
+          showLoginError("⚠️ 學生登入請完整填寫「姓名」與「學校名稱」喔！");
+          return;
+        }
+        const studentUser = {
+          role: "student",
+          name,
+          school,
+          classCode: "1409",
+          studentKey: makeStudentKey(school, name)
+        };
+        enterApp(studentUser);
+        await syncStudentProfileToCloud();
+        return;
+      }
+
+      showLoginError("❌ 班級代碼不正確！學生請輸入 1409，老師請輸入 T1409。");
+    });
+
+    document.getElementById("quickStudentBtn").addEventListener("click", () => {
+      loginNameInput.value = "王小明";
+      loginSchoolInput.value = "大安國小";
+      loginCodeInput.value = "1409";
+      hideLoginError();
+    });
+
+    document.getElementById("quickTeacherBtn").addEventListener("click", () => {
+      loginNameInput.value = "陳老師";
+      loginSchoolInput.value = "大安國小";
+      loginCodeInput.value = "T1409";
+      hideLoginError();
+    });
+
+    function enterApp(user) {
+      currentUser = user;
+      try {
+        sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(user));
+      } catch (_) {}
+
+      loginScreen.classList.add("hidden");
+      appShell.classList.remove("hidden");
+
+      if (user.role === "teacher") {
+        userBadge.className = "user-chip teacher-chip";
+        userBadge.textContent = `👩‍🏫 ${user.name}（T1409）`;
+        headerSubtitle.textContent = "教師管理模式・即時追蹤班級 1409 測驗成績與學習表現";
+        studentTabsBar.classList.add("hidden");
+        teacherTabsBar.classList.remove("hidden");
+        teacherSettingsBtn.classList.remove("hidden");
+        reportToggleBtn.classList.add("hidden");
+        switchTeacherTab("dashboard");
+        renderTeacherDashboard();
+      } else {
+        userBadge.className = "user-chip";
+        userBadge.textContent = `🎒 ${user.name}｜${user.school}（1409）`;
+        headerSubtitle.textContent = "除法與餘數・先說說看你怎麼想，我們一起慢慢算！";
+        teacherTabsBar.classList.add("hidden");
+        studentTabsBar.classList.remove("hidden");
+        teacherSettingsBtn.classList.add("hidden");
+        teacherDrawer.classList.remove("open");
+        reportToggleBtn.classList.remove("hidden");
+        switchStudentTab("practice");
+        renderAllPracticeUI(true);
+        renderStudentQuizHistory();
+      }
+      showToast(`歡迎回來，${user.name}！`);
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      stopQuizTimer();
+      currentUser = null;
+      try {
+        sessionStorage.removeItem(SESSION_USER_KEY);
+      } catch (_) {}
+      appShell.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      teacherDrawer.classList.remove("open");
+      hideLoginError();
+    });
+
+    function switchStudentTab(tab) {
+      if (tab === "practice") {
+        tabPracticeBtn.classList.add("active");
+        tabQuizBtn.classList.remove("active");
+        practiceView.classList.remove("hidden");
+        quizView.classList.add("hidden");
+        teacherDashboardView.classList.add("hidden");
+        reportToggleBtn.classList.remove("hidden");
+      } else {
+        tabQuizBtn.classList.add("active");
+        tabPracticeBtn.classList.remove("active");
+        practiceView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        teacherDashboardView.classList.add("hidden");
+        reportToggleBtn.classList.add("hidden");
+        renderStudentQuizHistory();
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      if (tab === "dashboard") {
+        tabDashboardBtn.classList.add("active-mint");
+        tabPreviewPracticeBtn.classList.remove("active");
+        teacherDashboardView.classList.remove("hidden");
+        practiceView.classList.add("hidden");
+        quizView.classList.add("hidden");
+        reportToggleBtn.classList.add("hidden");
+        renderTeacherDashboard();
+      } else {
+        tabPreviewPracticeBtn.classList.add("active");
+        tabDashboardBtn.classList.remove("active-mint");
+        teacherDashboardView.classList.add("hidden");
+        practiceView.classList.remove("hidden");
+        quizView.classList.add("hidden");
+        reportToggleBtn.classList.remove("hidden");
+        renderAllPracticeUI(state.history.length === 0);
+      }
+    }
+
+    tabPracticeBtn.addEventListener("click", () => switchStudentTab("practice"));
+    tabQuizBtn.addEventListener("click", () => switchStudentTab("quiz"));
+    tabDashboardBtn.addEventListener("click", () => switchTeacherTab("dashboard"));
+    tabPreviewPracticeBtn.addEventListener("click", () => switchTeacherTab("preview"));
+
+    // =========================================================
+    // 6. 循理互動練習（保留所有核心引導、診斷與防跳步機制）
+    // =========================================================
+    const reportPanel = document.getElementById("reportPanel");
+    const refreshSummaryBtn = document.getElementById("refreshSummaryBtn");
+    const masteredList = document.getElementById("masteredList");
+    const errorsList = document.getElementById("errorsList");
+    const improveList = document.getElementById("improveList");
+
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const toggleKeyBtn = document.getElementById("toggleKeyBtn");
+    const clearKeyBtn = document.getElementById("clearKeyBtn");
+    const engineStatus = document.getElementById("engineStatus");
+
+    const resetBtn = document.getElementById("resetBtn");
+    const questionSelect = document.getElementById("questionSelect");
+    const questionText = document.getElementById("questionText");
+    const questionDiffBadge = document.getElementById("questionDiffBadge");
+    const visualToggleBtn = document.getElementById("visualToggleBtn");
+    const adaptiveNextBtn = document.getElementById("adaptiveNextBtn");
+    const adaptiveTip = document.getElementById("adaptiveTip");
+    const visualBoard = document.getElementById("visualBoard");
+    const visualHint = document.getElementById("visualHint");
+    const itemsGrid = document.getElementById("itemsGrid");
+    const chatBox = document.getElementById("chatBox");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const stageBadge = document.getElementById("stageBadge");
+    const diagBadge = document.getElementById("diagBadge");
+
+    function getActiveApiKey() {
+      return apiKeyInput.value.trim() || memoryApiKey.trim();
+    }
+
+    function updateEngineLabel() {
+      const hasKey = getActiveApiKey().length > 0;
+      engineStatus.textContent = hasKey
+        ? "目前模式：Google Gemini API（gemini-2.5-flash 即時連線）"
+        : "目前模式：內建智慧引導引擎（免 API Key 可直接測試）";
+      engineStatus.style.color = hasKey ? "#1b5e96" : "#2b7a62";
+    }
+
+    apiKeyInput.addEventListener("input", () => {
+      memoryApiKey = apiKeyInput.value.trim();
+      updateEngineLabel();
+    });
+
+    toggleKeyBtn.addEventListener("click", () => {
+      const isPwd = apiKeyInput.type === "password";
+      apiKeyInput.type = isPwd ? "text" : "password";
+      toggleKeyBtn.textContent = isPwd ? "隱藏" : "顯示";
+    });
+
+    clearKeyBtn.addEventListener("click", () => {
+      memoryApiKey = "";
+      apiKeyInput.value = "";
+      updateEngineLabel();
+    });
+
+    reportToggleBtn.addEventListener("click", () => {
+      reportPanel.classList.toggle("open");
+      renderReport();
+    });
+
+    teacherSettingsBtn.addEventListener("click", () => {
+      teacherDrawer.classList.toggle("open");
+    });
+
+    visualToggleBtn.addEventListener("click", () => {
+      visualBoard.classList.toggle("open");
+    });
+
+    function recordErrorDiag(diagKey) {
+      if (!["EXECUTION_SLIP", "CONCEPT_MISCONCEPTION", "REASONING_ERROR", "STAGE3_GUESSING"].includes(diagKey)) {
+        return;
+      }
+      state.stats.errors[diagKey] = (state.stats.errors[diagKey] || 0) + 1;
+      const weakMap = {
+        EXECUTION_SLIP: "乘法表、減法或題目數字核對的細心度",
+        CONCEPT_MISCONCEPTION: "餘數是否能再組成一份、以及「裝滿」與「至少需要」的觀念",
+        REASONING_ERROR: "解題步驟與因果推論的連貫性",
+        STAGE3_GUESSING: "遇到不確定時先用小算式拆解、不靠猜測作答"
+      };
+      const wText = weakMap[diagKey];
+      if (wText && !state.stats.weaknesses.includes(wText)) {
+        state.stats.weaknesses.push(wText);
+      }
+      syncStudentProfileToCloud();
+    }
+
+    function recordMastery(q) {
+      if (!state.stats.completedQuestions.includes(q.title)) {
+        state.stats.completedQuestions.push(q.title);
+      }
+      const conceptTag =
+        q.goalType === "AT_LEAST"
+          ? "能判斷「全部安排完／至少需要」需將餘數多算一份"
+          : "能找出有餘數除法中「完整裝滿」的數量與餘數";
+      if (!state.stats.mastered.includes(conceptTag)) {
+        state.stats.mastered.push(conceptTag);
+      }
+      syncStudentProfileToCloud();
+    }
+
+    function getAdaptiveRecommendation() {
+      const errs = state.stats.errors;
+      const conceptCount = (errs.CONCEPT_MISCONCEPTION || 0) + (errs.STAGE3_GUESSING || 0);
+      const reasoningCount = errs.REASONING_ERROR || 0;
+      const execCount = errs.EXECUTION_SLIP || 0;
+
+      if (conceptCount >= 2 && state.qKey !== "atLeast29") {
+        return {
+          nextKey: "atLeast29",
+          reason: "適性建議：觀念迷思較常出現，建議試試「裝滿 vs. 至少需要」對比題"
+        };
+      }
+      if (reasoningCount >= 1 && state.qKey === "apple29") {
+        return {
+          nextKey: "cookie46",
+          reason: "適性建議：先用「餅乾裝盒」練習清楚寫出每一步推理"
+        };
+      }
+      if (state.stats.completedQuestions.length >= 1 && state.qKey !== "stickers67") {
+        return {
+          nextKey: "stickers67",
+          reason: "適性建議：已完成練習，挑戰「進階情境」確認理解遷移！"
+        };
+      }
+      if (execCount >= 2 && state.qKey !== "ball38") {
+        return {
+          nextKey: "ball38",
+          reason: "適性建議：再練一題「躲避球裝袋」，練習先驗算乘法再下筆"
+        };
+      }
+      return {
+        nextKey: "cookie46",
+        reason: "適性建議：可切換不同情境應用題（裝盒、分組或至少需要）"
+      };
+    }
+
+    function renderReport() {
+      masteredList.innerHTML = "";
+      state.stats.mastered.forEach((m) => {
+        const li = document.createElement("li");
+        li.textContent = m;
+        masteredList.appendChild(li);
+      });
+
+      errorsList.innerHTML = "";
+      const errEntries = Object.entries(state.stats.errors);
+      if (errEntries.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "目前還沒有錯誤紀錄，繼續保持！";
+        errorsList.appendChild(li);
+      } else {
+        errEntries.forEach(([k, cnt]) => {
+          const li = document.createElement("li");
+          li.textContent = `${ERROR_SHORT_MAP[k] || k}：${cnt} 次`;
+          errorsList.appendChild(li);
+        });
+      }
+
+      improveList.innerHTML = "";
+      state.stats.weaknesses.forEach((w) => {
+        const li = document.createElement("li");
+        li.textContent = w;
+        improveList.appendChild(li);
+      });
+
+      if (state.stats.customSummary) {
+        const li = document.createElement("li");
+        li.style.fontWeight = "700";
+        li.style.color = "#1c5f99";
+        li.textContent = `小結：${state.stats.customSummary}`;
+        improveList.appendChild(li);
+      }
+    }
+
+    function buildVisualBoard(q) {
+      visualHint.textContent = `這裡共有 ${q.total} ${q.unitItem}！點點看，每 ${q.perGroup} 個圈成一組，數數看能分成幾組、剩幾個：`;
+      itemsGrid.innerHTML = "";
+      for (let i = 1; i <= q.total; i++) {
+        const span = document.createElement("span");
+        span.className = "item-token";
+        span.textContent = q.emoji;
+        span.title = `第 ${i} 個`;
+        span.addEventListener("click", () => span.classList.toggle("grouped"));
+        itemsGrid.appendChild(span);
+      }
+    }
+
+    function highlightMaterials(codes = []) {
+      document.querySelectorAll(".mat-card").forEach((el) => el.classList.remove("highlighted"));
+      codes.forEach((code) => {
+        const el = document.getElementById(`mat-${code}`);
+        if (el) el.classList.add("highlighted");
+      });
+    }
+
+    function appendMessage(role, text) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+
+      const avatar = document.createElement("div");
+      avatar.className = "msg-avatar";
+      avatar.textContent = role === "agent" ? "🦉" : "🎒";
+
+      const wrap = document.createElement("div");
+      const name = document.createElement("div");
+      name.className = "msg-name";
+      name.textContent = role === "agent" ? "循理貓頭鷹助教" : (currentUser?.name || "三年級小挑戰家");
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
+
+      wrap.appendChild(name);
+      wrap.appendChild(bubble);
+      row.appendChild(avatar);
+      row.appendChild(wrap);
+      chatBox.appendChild(row);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function renderAllPracticeUI(rebuildChat = false) {
+      const q = QUESTIONS[state.qKey];
+      questionSelect.value = state.qKey;
+      questionText.textContent = q.title;
+      questionDiffBadge.textContent = q.difficulty;
+      buildVisualBoard(q);
+
+      stageBadge.textContent = STAGE_LABELS[state.stage] || STAGE_LABELS[0];
+      diagBadge.textContent = DIAG_LABELS[state.diag] || DIAG_LABELS.NONE;
+      diagBadge.classList.toggle("guessing", state.diag === "STAGE3_GUESSING");
+
+      const rec = getAdaptiveRecommendation();
+      adaptiveTip.textContent = rec.reason;
+
+      document.querySelectorAll(".step").forEach((el) => {
+        const s = Number(el.dataset.stage);
+        el.classList.remove("active", "done");
+        if (s < state.stage) el.classList.add("done");
+        else if (s === state.stage) el.classList.add("active");
+      });
+
+      if (rebuildChat) {
+        chatBox.innerHTML = "";
+        if (state.history.length === 0) {
+          const welcome =
+            `嗨 ${currentUser?.name || ""}！我是陪你一起想數學的貓頭鷹助教 🦉\n我們先看看這題：\n「${q.title}」\n\n` +
+            `在算出最後答案之前，先告訴我：你打算怎麼算？你的第一步想法是什麼？`;
+          appendMessage("agent", welcome);
+          state.history.push({ role: "model", text: welcome });
+        } else {
+          state.history.forEach((m) => appendMessage(m.role === "user" ? "user" : "agent", m.text));
+        }
+      }
+
+      renderReport();
+      updateEngineLabel();
+    }
+
+    function startQuestion(qKey) {
+      const prevStats = { ...state.stats };
+      state = createDefaultPracticeState(qKey);
+      state.stats = prevStats;
+      visualBoard.classList.remove("open");
+      highlightMaterials([]);
+      renderAllPracticeUI(true);
+    }
+
+    function isGuessingOrUncertain(text) {
+      const patterns = ["不知道", "猜", "隨便", "不確定", "不會算", "不會", "沒把握", "亂寫", "忘了", "看不懂", "沒想法"];
+      return patterns.some((kw) => text.includes(kw));
+    }
+
+    function extractNumbers(text) {
+      const matches = text.match(/\d+/g);
+      return matches ? matches.map(Number) : [];
+    }
+
+    function hasFullSolution(text, q) {
+      if (isGuessingOrUncertain(text)) return false;
+      const nums = extractNumbers(text);
+      const hasQuotient = nums.includes(q.quotient);
+      const hasRemainder = nums.includes(q.remainder);
+      const mentionsRemain =
+        text.includes("餘") || text.includes("剩") || text.includes("多出") || text.includes("不夠") || text.includes("不够");
+
+      if (q.goalType === "AT_LEAST") {
+        return hasQuotient && hasRemainder && mentionsRemain && nums.includes(q.targetAnswerNum);
+      }
+      return hasQuotient && hasRemainder && mentionsRemain;
+    }
+
+    function diagnoseAttempt(text, q) {
+      const nums = extractNumbers(text);
+      const hasContradictoryLogic =
+        text.includes("推論反過來") ||
+        text.includes("反過來寫") ||
+        (text.includes("餘數") && text.includes("不用算") && text.includes("加一")) ||
+        (nums.length >= 2 && text.includes("×") && nums.some((n, idx) => idx + 2 < nums.length && n * nums[idx + 1] !== nums[idx + 2]));
+
+      if (hasContradictoryLogic) return "REASONING_ERROR";
+
+      const hasConceptSignals =
+        text.includes("剩下 5") ||
+        text.includes("剩下5") ||
+        text.includes("再裝一袋") ||
+        text.includes("再加一") ||
+        text.includes("剩下的也算") ||
+        text.includes("全部裝完") ||
+        text.includes("至少要") ||
+        (q.goalType === "MAX_FULL" && (text.includes("多拿一") || text.includes("多加一") || text.includes("剩餘也算")));
+
+      if (hasConceptSignals) return "CONCEPT_MISCONCEPTION";
+
+      const hasWrongMath =
+        nums.some((n) => n !== q.total && n !== q.perGroup && n !== q.quotient && n !== q.remainder && n !== q.productCheck) ||
+        text.includes("算錯") ||
+        text.includes("心算") ||
+        text.includes("抄錯");
+
+      if (hasWrongMath || text.includes("÷") || text.includes("除法")) return "EXECUTION_SLIP";
+      return "CONCEPT_MISCONCEPTION";
+    }
+
+    function pickVariedPrompt(candidates) {
+      const unused = candidates.filter((c) => !state.usedPromptIds.includes(c.id));
+      const pool = unused.length > 0 ? unused : candidates;
+      const chosen = pool[state.history.length % pool.length];
+      state.usedPromptIds.push(chosen.id);
+      return chosen.text;
+    }
+
+    function runBuiltinEngine(userText) {
+      const q = QUESTIONS[state.qKey];
+
+      if (state.stage === 0) {
+        if (isGuessingOrUncertain(userText)) {
+          state.stage = 1;
+          state.diag = "CONCEPT_MISCONCEPTION";
+          recordErrorDiag("CONCEPT_MISCONCEPTION");
+          const reply = pickVariedPrompt([
+            {
+              id: "s0_guess_1",
+              text: `沒關係，剛開始沒有頭緒很正常！我們先看題目裡的兩個數字：\n總共有 ${q.total} ${q.unitItem}，每 ${q.perGroup} 個裝成一份，你覺得第一步可以用哪一種算式來分分看呢？`
+            },
+            {
+              id: "s0_guess_2",
+              text: `別擔心，我們慢慢來！先想像把 ${q.total} ${q.unitItem}，每 ${q.perGroup} 個放一堆：\n你會先用乘法表找找看「${q.perGroup} 乘以幾最接近 ${q.total}」嗎？試著寫寫看！`
+            }
+          ]);
+          return { reply, nextStage: 1, diag: "CONCEPT_MISCONCEPTION", cited: ["M3-01"] };
+        }
+
+        if (hasFullSolution(userText, q) && !userText.includes("剩下 5")) {
+          state.stage = 4;
+          state.diag = "CORRECT";
+          recordMastery(q);
+          return {
+            reply: `哇！你的想法很完整，不僅算出裝滿 ${q.quotient} ${q.unitContainer}，也注意到還剩下 ${q.remainder} 個不夠再裝滿一份。\n\n${q.transferQuestion}`,
+            nextStage: 4,
+            diag: "CORRECT",
+            cited: ["M3-02", "M3-03"]
+          };
+        }
+
+        const detectedDiag = diagnoseAttempt(userText, q);
+        state.stage = 1;
+        state.diag = detectedDiag;
+        recordErrorDiag(detectedDiag);
+
+        if (detectedDiag === "REASONING_ERROR") {
+          const reply = pickVariedPrompt([
+            {
+              id: "r_s1_1",
+              text: `我看到你的想法囉！不過在往下推論之前，我們先把每一步分開看：\n${q.total} ${q.unitItem}、每 ${q.perGroup} 個一組，先算「最多分出幾組」跟「剩下幾個」，這兩件事分開看會不會比較清楚？你覺得呢？`
+            },
+            {
+              id: "r_s1_2",
+              text: `你的解題步驟很有企圖心！不過我們一起檢查一下「先算什麼、再判斷什麼」：\n如果先算 ${q.perGroup} × ${q.quotient} ＝ ${q.productCheck}，你覺得這代表什麼意思呢？`
+            }
+          ]);
+          return { reply, nextStage: 1, diag: "REASONING_ERROR", cited: [] };
+        }
+
+        if (detectedDiag === "CONCEPT_MISCONCEPTION") {
+          const reply = pickVariedPrompt([
+            {
+              id: "c_s1_1",
+              text: `你先把前面的數量分出來，這一步很仔細喔！👏\n不過我想請你停下來想一想：分完之後剩下的數量，如果還要「每 ${q.perGroup} 個裝成一份」，真的剛好夠嗎？還是會剩下不夠裝滿一份的數量呢？`
+            },
+            {
+              id: "c_s1_2",
+              text: `好棒的嘗試！先別急著定論，我們一起想一想：\n題目問的是「${q.goalType === "AT_LEAST" ? "至少需要幾個" : "最多可以裝滿幾個"}」，剩下的那些數量在這個問題裡扮演什麼角色呢？`
+            }
+          ]);
+          return { reply, nextStage: 1, diag: "CONCEPT_MISCONCEPTION", cited: [] };
+        }
+
+        const reply = pickVariedPrompt([
+          {
+            id: "e_s1_1",
+            text: `方向很不錯，用除法找「有幾個 ${q.perGroup}」很合適！👍\n請你動手核對一下乘法與減法：${q.perGroup} × ${q.quotient} 等於多少？跟 ${q.total} 比起來還差幾個呢？`
+          },
+          {
+            id: "e_s1_2",
+            text: `你已經抓到要用除法來分了！接著幫自己當小檢查員：\n把「${q.perGroup} × ${q.quotient}」算出來後，再加上剩下的數量，有剛好等於 ${q.total} 嗎？`
+          }
+        ]);
+        return { reply, nextStage: 1, diag: "EXECUTION_SLIP", cited: [] };
+      }
+
+      if (state.stage === 1 || state.stage === 2) {
+        if (hasFullSolution(userText, q)) {
+          state.stage = 4;
+          state.diag = "CORRECT";
+          recordMastery(q);
+          return {
+            reply: `太棒了！你抓到關鍵囉：${q.perGroup} × ${q.quotient} ＝ ${q.productCheck}，還剩下 ${q.remainder} 個不夠再裝滿一份，所以答案是 ${q.targetAnswerNum} ${q.unitContainer}！\n\n${q.transferQuestion}`,
+            nextStage: 4,
+            diag: "CORRECT",
+            cited: []
+          };
+        }
+
+        state.stage = 3;
+        if (isGuessingOrUncertain(userText)) {
+          state.diag = "STAGE3_GUESSING";
+          recordErrorDiag("STAGE3_GUESSING");
+          return {
+            reply: `我們一起來看看右邊亮起來的課本重點【M3-02】和【M3-03】：\n分東西時，不夠再裝滿一份的數量叫做「餘數」，而且題目問的條件不同，最後的算法也會不一樣喔！\n\n${q.smallStepPrompt}`,
+            nextStage: 3,
+            diag: "STAGE3_GUESSING",
+            cited: ["M3-02", "M3-03"]
+          };
+        }
+
+        const followDiag = diagnoseAttempt(userText, q);
+        state.diag = followDiag === "CONCEPT_MISCONCEPTION" && state.diag !== "NONE" ? state.diag : followDiag;
+        recordErrorDiag(state.diag);
+
+        return {
+          reply: `我們一起對照右邊亮起來的課本重點【M3-02】、【M3-03】與【M3-04】來幫忙：\n先用「${q.perGroup} × 商 ＋ 餘數 ＝ ${q.total}」檢核一下，再看看題目問的是哪一個數字！\n\n現在請你算算看：可以分成幾組？還剩下幾個呢？`,
+          nextStage: 3,
+          diag: state.diag,
+          cited: ["M3-02", "M3-03", "M3-04"]
+        };
+      }
+
+      if (state.stage === 3) {
+        if (!hasFullSolution(userText, q)) {
+          state.stage = 3;
+          state.diag = "STAGE3_GUESSING";
+          recordErrorDiag("STAGE3_GUESSING");
+
+          const nums = extractNumbers(userText);
+          if (nums.includes(q.productCheck)) {
+            return {
+              reply: `算對了！${q.perGroup} × ${q.quotient} 真的等於 ${q.productCheck}！👏\n接著再走最後一小步就好：原本有 ${q.total} 個，用掉 ${q.productCheck} 個，那還「剩下幾個」呢？`,
+              nextStage: 3,
+              diag: "STAGE3_GUESSING",
+              cited: ["M3-02", "M3-04"]
+            };
+          }
+
+          return {
+            reply: q.smallStepPrompt,
+            nextStage: 3,
+            diag: "STAGE3_GUESSING",
+            cited: ["M3-02", "M3-03"]
+          };
+        }
+
+        state.stage = 4;
+        state.diag = "CORRECT";
+        recordMastery(q);
+        return {
+          reply: `太厲害了！你靠自己把算式和餘數都理清楚了：裝滿 ${q.quotient} ${q.unitContainer}，還剩下 ${q.remainder} 個，最後答案是 ${q.targetAnswerNum} ${q.unitContainer}！🎉\n\n${q.transferQuestion}`,
+          nextStage: 4,
+          diag: "CORRECT",
+          cited: ["M3-02", "M3-03"]
+        };
+      }
+
+      if (state.stage === 4) {
+        if (isGuessingOrUncertain(userText)) {
+          return {
+            reply: `沒關係，用我們剛剛學會的方法一步一步來！先看看新題目裡「總共有多少」、「每幾個一組」，你想先寫出哪個算式呢？`,
+            nextStage: 4,
+            diag: "CORRECT",
+            cited: ["M3-01", "M3-03"]
+          };
+        }
+        recordMastery(q);
+        return {
+          reply: `很棒的思考步驟！記得用「除數 × 商 ＋ 餘數 ＝ 被除數」檢查一下，看看商與餘數的意義是否符合題目！🌟\n你想再按「🎯 適性推薦下一題」換個情境挑戰，或是去試試「⏱️ 15 分鐘小測驗」嗎？`,
+          nextStage: 4,
+          diag: "CORRECT",
+          cited: ["M3-04"]
+        };
+      }
+    }
+
+    async function callGemini(userText) {
+      const apiKey = getActiveApiKey();
+      const q = QUESTIONS[state.qKey];
+      const contents = state.history.slice(-12).map((m) => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+      contents.push({ role: "user", parts: [{ text: userText }] });
+
+      const systemPrompt = `你是一位溫暖、有耐心的「循理貓頭鷹助教 AI Agent」，陪伴台灣國小三年級學生學習「除法與餘數」。絕不直接給出最終答案。若處於 Stage 3 且學生猜測或未同時說出商 ${q.quotient} 與餘數 ${q.remainder}，nextStage 必須維持 3，errorType 設為 STAGE3_GUESSING，只問 1 個極小的算式步驟。課程重點：${COURSE_MATERIALS}。目前題目：${q.title}（${q.total} ÷ ${q.perGroup} = ${q.quotient} 餘 ${q.remainder}，答案 ${q.targetAnswerNum}）。目前階段：Stage ${state.stage}。只回傳純 JSON：{"reply":"","errorType":"EXECUTION_SLIP|CONCEPT_MISCONCEPTION|REASONING_ERROR|STAGE3_GUESSING|CORRECT|NONE","nextStage":0,"citedMaterials":[]}`;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: { temperature: 0.35, responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) throw new Error(`API 連線失敗 (${res.status})`);
+        const data = await res.json();
+        const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+
+        let nextStage = typeof parsed.nextStage === "number" ? Math.min(4, Math.max(0, parsed.nextStage)) : state.stage;
+        let diag = DIAG_LABELS[parsed.errorType] ? parsed.errorType : state.diag;
+        if (state.stage === 3 && !hasFullSolution(userText, q)) {
+          nextStage = 3;
+          diag = "STAGE3_GUESSING";
+        }
+        if (nextStage === 4) recordMastery(q);
+        else if (ERROR_SHORT_MAP[diag]) recordErrorDiag(diag);
+
+        return {
+          reply: parsed.reply || "我們一起再想想看，這一步可以怎麼算呢？",
+          nextStage,
+          diag,
+          cited: Array.isArray(parsed.citedMaterials) ? parsed.citedMaterials : []
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      appendMessage("user", text);
+      userInput.value = "";
+      sendBtn.disabled = true;
+      sendBtn.textContent = "貓頭鷹思考中...";
+
+      try {
+        const hasKey = getActiveApiKey().length > 0;
+        const result = hasKey ? await callGemini(text) : runBuiltinEngine(text);
+        state.history.push({ role: "user", text });
+        state.history.push({ role: "model", text: result.reply });
+        appendMessage("agent", result.reply);
+        state.stage = result.nextStage;
+        state.diag = result.diag;
+        highlightMaterials(result.cited);
+        renderAllPracticeUI(false);
+      } catch (err) {
+        appendMessage("agent", `⚠️ 連線遇到一點小問題：${err.message}\n已可繼續使用內建智慧引導引擎！`);
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "送出想法 🚀";
+        userInput.focus();
+      }
+    });
+
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+
+    document.querySelectorAll(".starter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        userInput.value = btn.dataset.starter;
+        userInput.focus();
+      });
+    });
+
+    document.querySelectorAll(".demo-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const key = chip.dataset.demo;
+        if (DEMO_INPUTS[key]) {
+          userInput.value = DEMO_INPUTS[key];
+          userInput.focus();
+        }
+      });
+    });
+
+    adaptiveNextBtn.addEventListener("click", () => {
+      const rec = getAdaptiveRecommendation();
+      startQuestion(rec.nextKey);
+    });
+
+    refreshSummaryBtn.addEventListener("click", () => {
+      const doneCnt = state.stats.completedQuestions.length;
+      const errCnt = Object.values(state.stats.errors).reduce((a, b) => a + b, 0);
+      if (doneCnt === 0 && errCnt === 0) {
+        state.stats.customSummary = "剛開始練習，建議先完成一題的推理與診斷！";
+      } else if (errCnt === 0 && doneCnt >= 1) {
+        state.stats.customSummary = `已完成 ${doneCnt} 題且推理穩定，可挑戰 15 分鐘小測驗！`;
+      } else {
+        state.stats.customSummary = `已完成 ${doneCnt} 題、累積 ${errCnt} 次診斷紀錄，建議多留意餘數與題目問法。`;
+      }
+      renderReport();
+    });
+
+    resetBtn.addEventListener("click", () => startQuestion(questionSelect.value));
+    questionSelect.addEventListener("change", () => startQuestion(questionSelect.value));
+
+    // =========================================================
+    // 7. 15 分鐘小測驗模組
+    // =========================================================
+    const quizStartScreen = document.getElementById("quizStartScreen");
+    const quizActiveScreen = document.getElementById("quizActiveScreen");
+    const quizResultScreen = document.getElementById("quizResultScreen");
+    const startQuizBtn = document.getElementById("startQuizBtn");
+    const quizTimerPill = document.getElementById("quizTimerPill");
+    const quizProgressText = document.getElementById("quizProgressText");
+    const quizNavPills = document.getElementById("quizNavPills");
+    const quizQNumBadge = document.getElementById("quizQNumBadge");
+    const quizQTopicBadge = document.getElementById("quizQTopicBadge");
+    const quizQText = document.getElementById("quizQText");
+    const quizOptionsGrid = document.getElementById("quizOptionsGrid");
+    const quizPrevBtn = document.getElementById("quizPrevBtn");
+    const quizNextBtn = document.getElementById("quizNextBtn");
+    const quizSubmitBtn = document.getElementById("quizSubmitBtn");
+
+    function stopQuizTimer() {
+      if (quizState.timerId) {
+        clearInterval(quizState.timerId);
+        quizState.timerId = null;
+      }
+    }
+
+    function updateQuizTimerDisplay() {
+      quizTimerPill.textContent = `⏳ ${formatDuration(quizState.remainingSeconds)}`;
+      quizTimerPill.classList.remove("warn", "danger");
+      if (quizState.remainingSeconds <= 60) {
+        quizTimerPill.classList.add("danger");
+      } else if (quizState.remainingSeconds <= 180) {
+        quizTimerPill.classList.add("warn");
+      }
+    }
+
+    function startQuiz() {
+      stopQuizTimer();
+      quizState = {
+        active: true,
+        currentIndex: 0,
+        answers: new Array(QUIZ_QUESTIONS.length).fill(null),
+        remainingSeconds: QUIZ_TOTAL_SECONDS,
+        timerId: null,
+        startedAt: Date.now()
+      };
+
+      quizStartScreen.classList.add("hidden");
+      quizResultScreen.classList.add("hidden");
+      quizActiveScreen.classList.remove("hidden");
+
+      updateQuizTimerDisplay();
+      renderQuizQuestion();
+
+      quizState.timerId = setInterval(() => {
+        quizState.remainingSeconds -= 1;
+        updateQuizTimerDisplay();
+        if (quizState.remainingSeconds <= 0) {
+          stopQuizTimer();
+          showToast("⏰ 測驗時間到，已自動為您交卷！");
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function renderQuizQuestion() {
+      const idx = quizState.currentIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      const answeredCount = quizState.answers.filter((a) => a !== null).length;
+
+      quizProgressText.textContent = `已完成 ${answeredCount} / ${QUIZ_QUESTIONS.length} 題`;
+      quizQNumBadge.textContent = `第 ${idx + 1} 題 / 共 ${QUIZ_QUESTIONS.length} 題`;
+      quizQTopicBadge.textContent = `${q.topic}（${q.material}）`;
+      quizQText.textContent = q.text;
+
+      // 導覽題號
+      quizNavPills.innerHTML = "";
+      QUIZ_QUESTIONS.forEach((_, i) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "nav-pill";
+        if (quizState.answers[i] !== null) pill.classList.add("answered");
+        if (i === idx) pill.classList.add("current");
+        pill.textContent = String(i + 1);
+        pill.addEventListener("click", () => {
+          quizState.currentIndex = i;
+          renderQuizQuestion();
+        });
+        quizNavPills.appendChild(pill);
+      });
+
+      // 選項
+      const letters = ["A", "B", "C", "D"];
+      quizOptionsGrid.innerHTML = "";
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn";
+        if (quizState.answers[idx] === optIdx) btn.classList.add("selected");
+        btn.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => {
+          quizState.answers[idx] = optIdx;
+          renderQuizQuestion();
+        });
+        quizOptionsGrid.appendChild(btn);
+      });
+
+      quizPrevBtn.disabled = idx === 0;
+      quizNextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+    }
+
+    async function submitQuiz() {
+      stopQuizTimer();
+      quizState.active = false;
+
+      const durationSeconds = Math.max(1, QUIZ_TOTAL_SECONDS - quizState.remainingSeconds);
+      let correctCount = 0;
+      const wrongTopics = [];
+      const details = [];
+
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        const userAns = quizState.answers[i];
+        const isCorrect = userAns === q.answerIndex;
+        if (isCorrect) {
+          correctCount += 1;
+        } else {
+          wrongTopics.push(q.topic);
+        }
+        details.push({
+          id: q.id,
+          topic: q.topic,
+          userAns,
+          correctAns: q.answerIndex,
+          isCorrect
+        });
+      });
+
+      const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const attempt = {
+        studentKey: currentUser?.studentKey || "guest",
+        name: currentUser?.name || "學生",
+        school: currentUser?.school || "未填寫",
+        classCode: "1409",
+        score,
+        correctCount,
+        totalQuestions: QUIZ_QUESTIONS.length,
+        durationSeconds,
+        wrongTopics,
+        details,
+        submittedAt: Date.now()
+      };
+
+      await saveQuizAttemptToCloud(attempt);
+      renderQuizResult(attempt);
+      showToast("✅ 測驗已交卷，成績已同步給老師！");
+    }
+
+    function renderQuizResult(attempt) {
+      quizActiveScreen.classList.add("hidden");
+      quizStartScreen.classList.add("hidden");
+      quizResultScreen.classList.remove("hidden");
+
+      const emoji = attempt.score >= 90 ? "🏆" : attempt.score >= 70 ? "🎉" : "💪";
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultScoreText").textContent = `${attempt.score} 分`;
+      document.getElementById("resultDetailLine").textContent =
+        `答對 ${attempt.correctCount} / ${attempt.totalQuestions} 題・作答用時 ${formatDuration(attempt.durationSeconds)}`;
+
+      const reviewList = document.getElementById("quizReviewList");
+      const letters = ["A", "B", "C", "D"];
+      reviewList.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        const d = attempt.details[i];
+        const div = document.createElement("div");
+        div.className = `review-item ${d.isCorrect ? "correct" : "wrong"}`;
+        const userText = d.userAns !== null ? `${letters[d.userAns]}. ${q.options[d.userAns]}` : "未作答";
+        const correctText = `${letters[q.answerIndex]}. ${q.options[q.answerIndex]}`;
+
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong>第 ${i + 1} 題｜${q.topic}</strong>
+            <span class="score-badge ${d.isCorrect ? "score-high" : "score-low"}">${d.isCorrect ? "✅ 答對" : "❌ 答錯"}</span>
+          </div>
+          <div style="font-weight:700;margin-bottom:6px;">${q.text}</div>
+          <div style="font-size:0.9rem;margin-bottom:4px;">你的答案：<strong>${userText}</strong>　｜　正確答案：<strong style="color:#16654a;">${correctText}</strong></div>
+          <div style="font-size:0.88rem;color:#554b42;background:#fff;padding:8px 10px;border-radius:10px;border:1px solid #ece2d0;">
+            💡 解析：${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    function renderStudentQuizHistory() {
+      if (!currentUser || currentUser.role !== "student") return;
+      const myAttempts = allQuizAttempts.filter((a) => a.studentKey === currentUser.studentKey);
+      const box = document.getElementById("studentQuizHistoryBox");
+      const list = document.getElementById("studentQuizHistoryList");
+
+      if (myAttempts.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      list.innerHTML = "";
+      myAttempts.slice(0, 5).forEach((a, idx) => {
+        const row = document.createElement("div");
+        row.className = "history-row";
+        const badgeCls = a.score >= 80 ? "score-high" : a.score >= 60 ? "score-mid" : "score-low";
+        row.innerHTML = `
+          <span>第 ${myAttempts.length - idx} 次測驗（${formatTime(a.submittedAt)}）</span>
+          <span>答對 ${a.correctCount}/${a.totalQuestions} 題・用時 ${formatDuration(a.durationSeconds)}</span>
+          <span class="score-badge ${badgeCls}">${a.score} 分</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    startQuizBtn.addEventListener("click", startQuiz);
+    quizPrevBtn.addEventListener("click", () => {
+      if (quizState.currentIndex > 0) {
+        quizState.currentIndex -= 1;
+        renderQuizQuestion();
+      }
+    });
+    quizNextBtn.addEventListener("click", () => {
+      if (quizState.currentIndex < QUIZ_QUESTIONS.length - 1) {
+        quizState.currentIndex += 1;
+        renderQuizQuestion();
+      }
+    });
+
+    quizSubmitBtn.addEventListener("click", () => {
+      const unanswered = quizState.answers.filter((a) => a === null).length;
+      if (unanswered > 0) {
+        openModal(
+          "⚠️ 還有題目尚未作答",
+          `<p>你還有 <strong>${unanswered} 題</strong> 還沒選擇答案，確定要現在交卷嗎？</p>`,
+          [
+            { text: "繼續作答", className: "btn-soft", onClick: closeModal },
+            {
+              text: "確定交卷",
+              className: "btn-primary",
+              onClick: () => {
+                closeModal();
+                submitQuiz();
+              }
+            }
+          ]
+        );
+      } else {
+        submitQuiz();
+      }
+    });
+
+    document.getElementById("retakeQuizBtn").addEventListener("click", startQuiz);
+    document.getElementById("backToPracticeFromQuizBtn").addEventListener("click", () => {
+      quizResultScreen.classList.add("hidden");
+      quizStartScreen.classList.remove("hidden");
+      switchStudentTab("practice");
+    });
+
+    // =========================================================
+    // 8. 教師管理儀表板（班級 1409 即時成績與詳情）
+    // =========================================================
+    const teacherSearchInput = document.getElementById("teacherSearchInput");
+    const teacherSortSelect = document.getElementById("teacherSortSelect");
+    const teacherStudentTableBody = document.getElementById("teacherStudentTableBody");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+    function getFilteredSortedStudents() {
+      const kw = teacherSearchInput.value.trim().toLowerCase();
+      const sortMode = teacherSortSelect.value;
+
+      let list = Array.from(allStudentsMap.values()).filter((s) => {
+        if (!kw) return true;
+        return (
+          (s.name || "").toLowerCase().includes(kw) ||
+          (s.school || "").toLowerCase().includes(kw)
+        );
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "score_desc") {
+          return (b.latestQuizScore ?? -1) - (a.latestQuizScore ?? -1);
+        }
+        if (sortMode === "score_asc") {
+          return (a.latestQuizScore ?? 999) - (b.latestQuizScore ?? 999);
+        }
+        return (b.lastActiveAt || 0) - (a.lastActiveAt || 0);
+      });
+      return list;
+    }
+
+    function renderTeacherDashboard() {
+      const students = Array.from(allStudentsMap.values());
+      document.getElementById("kpiStudentCount").textContent = String(students.length);
+      document.getElementById("kpiQuizCount").textContent = String(allQuizAttempts.length);
+
+      if (allQuizAttempts.length > 0) {
+        const avg = Math.round(
+          allQuizAttempts.reduce((sum, a) => sum + (a.score || 0), 0) / allQuizAttempts.length
+        );
+        document.getElementById("kpiAvgScore").textContent = `${avg} 分`;
+      } else {
+        document.getElementById("kpiAvgScore").textContent = "--";
+      }
+
+      // 統計班級最常見錯因 / 錯誤題型
+      const issueCounts = {};
+      students.forEach((s) => {
+        if (s.errors && typeof s.errors === "object") {
+          Object.entries(s.errors).forEach(([k, cnt]) => {
+            const label = ERROR_SHORT_MAP[k] || k;
+            issueCounts[label] = (issueCounts[label] || 0) + cnt;
+          });
+        }
+      });
+      allQuizAttempts.forEach((a) => {
+        (a.wrongTopics || []).forEach((t) => {
+          issueCounts[t] = (issueCounts[t] || 0) + 1;
+        });
+      });
+
+      const topIssue = Object.entries(issueCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById("kpiTopWeakness").textContent = topIssue
+        ? `${topIssue[0]}（${topIssue[1]} 次）`
+        : "目前表現良好";
+
+      // 渲染表格
+      const filtered = getFilteredSortedStudents();
+      teacherStudentTableBody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        teacherStudentTableBody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align:center;color:var(--muted);padding:32px;">
+              找不到符合條件的學生紀錄。請確認學生已使用班級代碼 <strong>1409</strong> 登入。
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach((s) => {
+        const tr = document.createElement("tr");
+        let scoreHtml = `<span class="score-badge score-none">尚未測驗</span>`;
+        if (typeof s.latestQuizScore === "number") {
+          const cls = s.latestQuizScore >= 80 ? "score-high" : s.latestQuizScore >= 60 ? "score-mid" : "score-low";
+          scoreHtml = `<span class="score-badge ${cls}">${s.latestQuizScore} 分</span>`;
+        }
+
+        const errSummary = s.errors
+          ? Object.entries(s.errors)
+              .map(([k, v]) => `${ERROR_SHORT_MAP[k] || k}(${v})`)
+              .join("、") || "無錯誤紀錄"
+          : "無錯誤紀錄";
+
+        tr.innerHTML = `
+          <td><strong>${s.name || "--"}</strong></td>
+          <td>${s.school || "--"}</td>
+          <td>${scoreHtml}</td>
+          <td>${s.quizCount || 0} 次</td>
+          <td>${formatDuration(s.latestQuizDuration)}</td>
+          <td>${s.completedPracticeCount || 0} 題</td>
+          <td style="max-width:220px;font-size:0.86rem;color:var(--muted);">${errSummary}</td>
+          <td><button type="button" class="btn-sky view-detail-btn" style="padding:6px 12px;font-size:0.84rem;">查看詳情</button></td>
+        `;
+
+        tr.querySelector(".view-detail-btn").addEventListener("click", () => openStudentDetailModal(s));
+        teacherStudentTableBody.appendChild(tr);
+      });
+    }
+
+    function openStudentDetailModal(s) {
+      const attempts = allQuizAttempts.filter((a) => a.studentKey === s.id);
+      const attemptsHtml =
+        attempts.length === 0
+          ? `<p style="color:var(--muted);">尚未完成任何 15 分鐘小測驗。</p>`
+          : attempts
+              .map((a, idx) => {
+                const cls = a.score >= 80 ? "score-high" : a.score >= 60 ? "score-mid" : "score-low";
+                const wrongStr = a.wrongTopics?.length ? `待加強題型：${a.wrongTopics.join("、")}` : "全部答對！";
+                return `
+                  <div class="history-row">
+                    <div>
+                      <strong>第 ${attempts.length - idx} 次</strong>（${formatTime(a.submittedAt)}）<br/>
+                      <span style="font-size:0.84rem;color:var(--muted);">${wrongStr}</span>
+                    </div>
+                    <div style="text-align:right;">
+                      <span class="score-badge ${cls}">${a.score} 分</span>
+                      <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">用時 ${formatDuration(a.durationSeconds)}</div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+      const masteredHtml = (s.mastered || []).map((m) => `<li>${m}</li>`).join("") || "<li>尚無紀錄</li>";
+      const weakHtml = (s.weaknesses || []).map((w) => `<li>${w}</li>`).join("") || "<li>尚無紀錄</li>";
+
+      openModal(
+        `📋 學生學習檔案｜${s.name}（${s.school}）`,
+        `
+          <div style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;">
+            <span class="badge badge-stage">班級：1409</span>
+            <span class="badge badge-diag">互動練習完成：${s.completedPracticeCount || 0} 題</span>
+            <span class="badge badge-diag">最高測驗分數：${typeof s.bestQuizScore === "number" ? s.bestQuizScore + " 分" : "尚未測驗"}</span>
+          </div>
+          <h4 style="margin:12px 0 8px;">⏱️ 15 分鐘小測驗紀錄</h4>
+          ${attemptsHtml}
+          <h4 style="margin:16px 0 6px;">✅ 已掌握概念</h4>
+          <ul style="margin:0 0 12px;padding-left:20px;font-size:0.92rem;">${masteredHtml}</ul>
+          <h4 style="margin:12px 0 6px;">🌱 需要加強部分</h4>
+          <ul style="margin:0;padding-left:20px;font-size:0.92rem;">${weakHtml}</ul>
+        `,
+        [{ text: "關閉", className: "btn-primary", onClick: closeModal }]
+      );
+    }
+
+    teacherSearchInput.addEventListener("input", renderTeacherDashboard);
+    teacherSortSelect.addEventListener("change", renderTeacherDashboard);
+
+    exportCsvBtn.addEventListener("click", () => {
+      const students = getFilteredSortedStudents();
+      if (students.length === 0) {
+        showToast("目前沒有可匯出的學生資料");
+        return;
+      }
+      const headers = ["姓名", "學校", "班級代碼", "最新測驗分數", "最高測驗分數", "測驗次數", "最新用時(秒)", "互動練習完成題數", "最後活動時間"];
+      const rows = students.map((s) => [
+        s.name || "",
+        s.school || "",
+        s.classCode || "1409",
+        s.latestQuizScore ?? "",
+        s.bestQuizScore ?? "",
+        s.quizCount || 0,
+        s.latestQuizDuration ?? "",
+        s.completedPracticeCount || 0,
+        formatTime(s.lastActiveAt)
+      ]);
+      const csvContent = "\uFEFF" + [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `班級1409_數學學習成績_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📥 已匯出班級 1409 成績 CSV！");
+    });
+
+    // =========================================================
+    // 9. 啟動初始化
+    // =========================================================
+    (async function boot() {
+      await initFirebase();
+      try {
+        const saved = sessionStorage.getItem(SESSION_USER_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.role) {
+            enterApp(parsed);
+            return;
+          }
+        }
+      } catch (_) {}
+      loginScreen.classList.remove("hidden");
+    })();
+  </script>
+</body>
+</html>
